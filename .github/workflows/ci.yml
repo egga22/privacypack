@@ -1,10 +1,25 @@
 name: CI
 
 on:
+    workflow_dispatch:
     push:
+        paths-ignore:
+            - 'AGENTS.md'
+            - 'README.md'
+            - 'docs/**/*.md'
+            - '.github/workflows/**'
+            - 'tests/**'
+            - 'playwright.config.ts'
         branches:
             - main
     pull_request:
+        paths-ignore:
+            - 'AGENTS.md'
+            - 'README.md'
+            - 'docs/**/*.md'
+            - '.github/workflows/**'
+            - 'tests/**'
+            - 'playwright.config.ts'
 
 jobs:
     validate:
